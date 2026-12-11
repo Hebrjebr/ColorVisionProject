@@ -3,12 +3,15 @@
 #include <vector>
 #include <fstream>
 
+#include "Color.h"
+
 using namespace std;
 
 int numberAdd(vector<int> &color)
 {
+  ColorEval colorClass;
   int givenValues = 0;
-  int newValue = 0;
+  unsigned int newValue = 0;
   while (givenValues < 3)
       {
         cout << "Enter a number between 0 and 255." << endl;
@@ -21,7 +24,9 @@ int numberAdd(vector<int> &color)
         else
         {
           cout << "Value Added!" << endl;
-          color.push_back(newValue);
+          if (givenValues < 0) colorClass.SetRValue(newValue);
+          else if (givenValues == 1) colorClass.SetGValue(newValue);
+          else if (givenValues == 2) colorClass.SetBValue(newValue);
           givenValues++;
         }
         newValue = 0;

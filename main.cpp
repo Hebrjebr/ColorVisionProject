@@ -15,17 +15,34 @@
 
 using namespace std;
 
-int numberAdd(vector<int> &color);
+struct Eval{
+  Color one;
+  Color two;
+  string verdict;
+};
+
+int numberAdd(vector<unsigned int> &color);
 void Information();
-string colorEval(vector<int> color);
+string colorEval(vector<unsigned int> color);
 void Evaluator(int evalChoice, string chosenColor);
+Color loadColor(int& load, int& save, vector<Color> colorList, vector<string> nameList, Color& color);
 
 int main(void)
 {
+  ColorEval colorClass;
+
   int mainMenu = 0;
   bool isDone = false;
   int evaluatorChoice = 0;
 
+  Color color;
+  Eval eval;
+  vector<Color> colorList;
+  vector<string> nameList;
+  vector<Eval> evalList;
+  
+  char save = 'N';
+  
   string nameOne, nameTwo;
 
   vector <int> colorOne; // Store values of color one
